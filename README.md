@@ -13,6 +13,25 @@ To run this demo:
 2. Open the "HistoricalEvents" folder to run the "analyzePMUdata.mlx" file to see how historical grid code data can be analyzed
 3. Open the "GridCode_WindSystem" folder to run the "pmuReplay.slx" Simulink model to see how grid code checks can be applied to a model
 
+### Historical PMU data import
+
+The historical analysis reads the CSV files from the folder in `eventFiles`
+(relative to the current folder, or an absolute path). Selected recordings are
+indexed in directory order. Event time zero is the sample preceding the first
+voltage or frequency excursion from the selected code's nominal bounds. If the
+recording begins outside those bounds, or never leaves them, its first sample
+is used instead.
+
+To run the import regression tests, navigate to `HistoricalEvents` and run:
+
+```matlab
+results = runtests('testImportPMUEvents.m');
+assertSuccess(results);
+```
+
+These tests check data import and time alignment, not certification or the
+accuracy of the example's grid-code definitions.
+
 ## Toolbox Requirements:
 - MATLAB
 - Simulink
